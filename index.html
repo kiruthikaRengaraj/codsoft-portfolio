@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiruthika | Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0f1a, #1a1a2e, #16213e);
+      color: #fff;
+      overflow-x: hidden;
+      transition: background 1s, color 1s;
+    }
+
+    body.light {
+      background: #f8f9fa;
+      color: #111;
+    }
+
+    /* Particle Background */
+    #particles-js {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(15px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 40px;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    nav .logo {
+      font-size: 1.6rem;
+      font-weight: bold;
+      background: linear-gradient(to right, #00f2fe, #ff00cc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff00cc;
+      text-shadow: 0 0 10px #ff00cc;
+    }
+
+    .toggle {
+      cursor: pointer;
+      font-size: 1.2rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(to right, #36d1dc, #5b86e5);
+      color: #fff;
+    }
+
+    /* Hero */
+    header {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    header h1 {
+      font-size: 3.8rem;
+      font-weight: 700;
+      margin-top: 20px;
+      background: linear-gradient(to right, #ffdd00, #ff6a00, #ff0099, #6a11cb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      margin-top: 15px;
+      font-size: 1.5rem;
+    }
+
+    .typing {
+      border-right: 3px solid #ffdd00;
+      display: inline-block;
+      white-space: nowrap;
+      overflow: hidden;
+      animation: typing 6s steps(35) infinite alternate;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    /* Profile Image */
+    .profile-pic {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 5px solid #00f2fe;
+      box-shadow: 0 0 25px #00f2fe, 0 0 45px #ff00cc;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: 80px auto;
+      padding: 50px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1s ease;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section h2 {
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+      color: #00f2fe;
+    }
+
+    /* Projects */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .project-card {
+      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 20px;
+      transition: transform 0.4s;
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      transform: scale(1.05) rotate(-1deg);
+      box-shadow: 0 0 20px #00f2fe;
+    }
+
+    .project-card img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 24px;
+      background: linear-gradient(to right, #36d1dc, #5b86e5);
+      color: #fff;
+      border-radius: 10px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: linear-gradient(to right, #ff512f, #dd2476);
+    }
+
+    /* Contact */
+    form input, form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    form input:focus, form textarea:focus {
+      box-shadow: 0 0 15px #00f2fe;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+      background: rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Particle Background -->
+  <div id="particles-js"></div>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">🌟 Kiruthika</div>
+    <div>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="toggle" onclick="toggleMode()">🌗</button>
+  </nav>
+
+  <!-- Hero -->
+  <header>
+    <img src="kiruthika photo.jpeg" alt="Kiruthika" class="profile-pic">
+    <h1>Kiruthika</h1>
+    <p class="typing">💻 Web Developer | Educator | Data Enthusiast | Performer ✨</p>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      👋 I'm <b>Kiruthika</b>, M.Sc. Computer Science graduate, passionate about building clean, responsive, and user-friendly web apps.  
+      💻 Former CSC Instructor | 🌐 Web Developer | 📊 Data Analytics Intern | 🧑‍💼 HR Assistant  
+      🌟 Fun Fact: I hold a Nobel World Record in Dance — performed 1.5 hours nonstop! 🕺
+    </p>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project-card">
+        <img src="portfolio.picture.png" alt="Portfolio">
+        <h3>Portfolio Website</h3>
+        <a href="#" class="btn">🔗 View</a>
+      </div>
+      <div class="project-card">
+        <img src="expense image.png" alt="Tracker">
+        <h3>Expense Tracker</h3>
+        <a href="#" class="btn">🔗 Demo</a>
+      </div>
+      <div class="project-card">
+        <img src="Record image.jpeg" alt="Dance">
+        <h3>Dance Record Showcase</h3>
+        <a href="#" class="btn">🔗 Explore</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resume -->
+  <section id="resume">
+    <h2>Resume</h2>
+    <p><a href="Kiruthika resume.pdf" class="btn" download>📄 Download Resume</a></p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message"></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Kiruthika | Designed with ❤️ | All Rights Reserved</p>
+  </footer>
+
+  <!-- Particles.js Script -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+  <script>
+    // Dark/Light Mode
+    function toggleMode(){
+      document.body.classList.toggle("light");
+    }
+
+    // Scroll Animation
+    const sections = document.querySelectorAll("section");
+    window.addEventListener("scroll", () => {
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if(top < window.innerHeight - 100){
+          sec.classList.add("show");
+        }
+      });
+    });
+
+    // Particles.js Config
+    particlesJS("particles-js", {
+      "particles": {
+        "number": { "value": 90 },
+        "color": { "value": "#00f2fe" },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.6 },
+        "size": { "value": 3 },
+        "line_linked": {
+          "enable": true,
+          "distance": 150,
+          "color": "#ffffff",
+          "opacity": 0.3,
+          "width": 1
+        },
+        "move": { "enable": true, "speed": 2 }
+      },
+      "interactivity": {
+        "events": {
+          "onhover": { "enable": true, "mode": "grab" },
+          "onclick": { "enable": true, "mode": "push" }
+        }
+      },
+      "retina_detect": true
+    });
+  </script>
+</body>
+</html>
